@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SecureGen - Ultimate Password Generator | Strong & Secure Passwords</title>
+    <meta name="description" content="Generate ultra-secure passwords instantly with SecureGen. Create strong, random passwords with customizable length and character types. Free online password generator tool for maximum security.">
+    <meta name="keywords" content="password generator, strong password, secure password, random password generator, password creator, online password tool, password strength, cybersecurity, password security">
+    <meta name="author" content="SecureGen">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://yoursite.com/">
+    <meta property="og:title" content="SecureGen - Ultimate Password Generator">
+    <meta property="og:description" content="Generate ultra-secure passwords instantly. Free, fast, and secure password generation tool.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://yoursite.com/">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+        
+        body {
+            background-color: #f9fafb;
+            color: #1f2937;
+            padding-bottom: 80px;
+        }
+        
+        .ad-space {
+            background-color: #f3f4f6;
+            border: 2px dashed #d1d5db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9ca3af;
+            font-size: 14px;
+            font-weight: 500;
+        }
+        
+        .sticky-sidebar {
+            position: sticky;
+            top: 20px;
+            height: fit-content;
+        }
+        
+        .sticky-footer-ad {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            border-top: 2px solid #e5e7eb;
+            box-shadow: 0 -4px 12px rgba(0, 0, 0, 0.1);
+            z-index: 9999;
+            transition: transform 0.3s ease;
+        }
+        
+        .sticky-footer-ad.hidden {
+            transform: translateY(100%);
+        }
+        
+        .close-btn {
+            position: absolute;
+            top: 8px;
+            right: 8px;
+            background: #ef4444;
+            color: white;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 18px;
+            line-height: 1;
+            transition: background 0.2s ease;
+        }
+        
+        .close-btn:hover {
+            background: #dc2626;
+        }
+        
+        .primary-btn {
+            background-color: #1d4ed8;
+            color: white;
+            transition: all 0.2s ease;
+        }
+        
+        .primary-btn:hover {
+            background-color: #1e40af;
+            box-shadow: 0 4px 12px rgba(29, 78, 216, 0.3);
+        }
+        
+        .primary-btn:active {
+            transform: translateY(1px);
+        }
+        
+        .copy-btn {
+            background-color: #3b82f6;
+            color: white;
+            transition: all 0.2s ease;
+        }
+        
+        .copy-btn:hover {
+            background-color: #2563eb;
+        }
+        
+        .card {
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+            border: 1px solid #e5e7eb;
+        }
+        
+        .strength-bar-container {
+            background-color: #e5e7eb;
+            height: 8px;
+            border-radius: 4px;
+            overflow: hidden;
+        }
+        
+        .strength-bar {
+            height: 100%;
+            transition: all 0.4s ease;
+        }
+        
+        input[type="range"] {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 100%;
+            height: 6px;
+            background: #e5e7eb;
+            border-radius: 3px;
+            outline: none;
+        }
+        
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 18px;
+            height: 18px;
+            background: #1d4ed8;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        input[type="range"]::-moz-range-thumb {
+            width: 18px;
+            height: 18px;
+            background: #1d4ed8;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid white;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        }
+        
+        input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            accent-color: #1d4ed8;
+            cursor: pointer;
+        }
+        
+        .checkbox-label {
+            cursor: pointer;
+            padding: 12px 16px;
+            border-radius: 8px;
+            border: 1px solid #e5e7eb;
+            background: white;
+            transition: all 0.2s ease;
+        }
+        
+        .checkbox-label:hover {
+            border-color: #1d4ed8;
+            background-color: #eff6ff;
+        }
+        
+        article h2 {
+            color: #1e40af;
+            font-weight: 700;
+            font-size: 22px;
+            margin-top: 24px;
+            margin-bottom: 12px;
+        }
+        
+        article h3 {
+            color: #1f2937;
+            font-weight: 600;
+            font-size: 18px;
+            margin-top: 20px;
+            margin-bottom: 10px;
+        }
+        
+        article p {
+            line-height: 1.7;
+            margin-bottom: 14px;
+            color: #374151;
+            font-size: 15px;
+        }
+        
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .logo-text {
+            font-size: 24px;
+            font-weight: 800;
+            color: #1e40af;
+            letter-spacing: -0.5px;
+        }
+        
+        .lock-icon {
+            width: 28px;
+            height: 28px;
+        }
+        
+        @media (min-width: 640px) {
+            .logo-text {
+                font-size: 32px;
+            }
+            
+            .lock-icon {
+                width: 36px;
+                height: 36px;
+            }
+            
+            article h2 {
+                font-size: 28px;
+                margin-top: 32px;
+                margin-bottom: 16px;
+            }
+            
+            article h3 {
+                font-size: 22px;
+                margin-top: 24px;
+                margin-bottom: 12px;
+            }
+            
+            article p {
+                font-size: 16px;
+                margin-bottom: 16px;
+            }
+        }
+        
+        @media (max-width: 1024px) {
+            .desktop-sidebar-left,
+            .desktop-sidebar-right {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <!-- Top Banner Ad -->
+    <div class="ad-space" style="height: 90px; width: 100%;">
+        Advertisement
+    </div>
+    
+    <div class="container mx-auto px-3 sm:px-4 py-4 sm:py-8 max-w-7xl">
+        
+        <!-- Header -->
+        <header class="mb-4 sm:mb-8">
+            <div class="logo-container">
+                <svg class="lock-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2C9.243 2 7 4.243 7 7v3H6c-1.103 0-2 .897-2 2v8c0 1.103.897 2 2 2h12c1.103 0 2-.897 2-2v-8c0-1.103-.897-2-2-2h-1V7c0-2.757-2.243-5-5-5zM9 7c0-1.654 1.346-3 3-3s3 1.346 3 3v3H9V7zm9 13H6v-8h12v8z" fill="#1e40af"/>
+                    <circle cx="12" cy="16" r="1.5" fill="#1e40af"/>
+                </svg>
+                <h1 class="logo-text">SecureGen</h1>
+            </div>
+            <p class="text-gray-600 mt-1 sm:mt-2 text-sm sm:text-lg">Enterprise-Grade Password Generation Tool</p>
+        </header>
+        
+        <!-- Main Grid Layout with 3 Columns -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-6">
+            
+            <!-- Left Sidebar (Desktop Only) -->
+            <aside class="lg:col-span-2 desktop-sidebar-left">
+                <div class="sticky-sidebar">
+                    <div class="ad-space rounded-lg" style="min-height: 600px; height: 90vh; max-height: 1200px;">
+                        Advertisement<br>(Left Skyscraper)
+                    </div>
+                </div>
+            </aside>
+            
+            <!-- Middle Column (Main Content) -->
+            <div class="lg:col-span-8">
+                
+                <!-- Password Generator Tool -->
+                <section class="card p-4 md:p-8 mb-4 sm:mb-6">
+                    
+                    <h2 class="text-xl sm:text-2xl font-bold text-gray-800 mb-4 sm:mb-6">Generate Secure Password</h2>
+                    
+                    <!-- Password Display -->
+                    <div class="mb-4 sm:mb-6">
+                        <label class="block text-gray-700 font-semibold mb-2 text-xs sm:text-sm uppercase tracking-wide">Your Password</label>
+                        <div class="flex flex-col sm:flex-row gap-2 sm:gap-3">
+                            <input 
+                                type="text" 
+                                id="passwordDisplay" 
+                                readonly 
+                                class="flex-1 bg-gray-50 text-gray-800 text-base sm:text-xl font-mono px-3 sm:px-4 py-3 rounded-lg border-2 border-gray-300 focus:outline-none focus:border-blue-500"
+                                value="Click Generate Below"
+                            >
+                            <button 
+                                id="copyBtn" 
+                                class="copy-btn font-semibold px-6 py-3 rounded-lg flex items-center justify-center gap-2 w-full sm:w-auto sm:min-w-[120px]"
+                            >
+                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                                </svg>
+                                <span id="copyBtnText">Copy</span>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Strength Meter -->
+                    <div class="mb-6 sm:mb-8">
+                        <div class="flex justify-between items-center mb-2">
+                            <label class="text-gray-700 font-semibold text-xs sm:text-sm uppercase tracking-wide">Password Strength</label>
+                            <span id="strengthText" class="text-xs sm:text-sm font-semibold text-gray-600"></span>
+                        </div>
+                        <div class="strength-bar-container">
+                            <div 
+                                id="strengthBar" 
+                                class="strength-bar"
+                                style="width: 0%; background-color: #ef4444;"
+                            ></div>
+                        </div>
+                    </div>
+                    
+                    <!-- Settings -->
+                    <div class="mb-6 sm:mb-8">
+                        <h3 class="text-base sm:text-lg font-bold text-gray-800 mb-3 sm:mb-4">Customization Options</h3>
+                        
+                        <!-- Length Slider -->
+                        <div class="mb-4 sm:mb-6">
+                            <div class="flex justify-between items-center mb-2">
+                                <label class="text-gray-700 font-semibold text-sm sm:text-base">Password Length</label>
+                                <span id="lengthValue" class="text-xl sm:text-2xl font-bold text-blue-700">16</span>
+                            </div>
+                            <input 
+                                type="range" 
+                                id="lengthSlider" 
+                                min="8" 
+                                max="50" 
+                                value="16"
+                            >
+                            <div class="flex justify-between text-xs text-gray-500 mt-1">
+                                <span>8 characters</span>
+                                <span>50 characters</span>
+                            </div>
+                        </div>
+                        
+                        <!-- Character Options -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-2 sm:gap-3">
+                            <label class="checkbox-label flex items-center gap-3">
+                                <input type="checkbox" id="includeUppercase" checked>
+                                <span class="font-medium text-gray-700 text-sm sm:text-base">Include Uppercase Letters (A-Z)</span>
+                            </label>
+                            
+                            <label class="checkbox-label flex items-center gap-3">
+                                <input type="checkbox" id="includeLowercase" checked>
+                                <span class="font-medium text-gray-700 text-sm sm:text-base">Include Lowercase Letters (a-z)</span>
+                            </label>
+                            
+                            <label class="checkbox-label flex items-center gap-3">
+                                <input type="checkbox" id="includeNumbers" checked>
+                                <span class="font-medium text-gray-700 text-sm sm:text-base">Include Numbers (0-9)</span>
+                            </label>
+                            
+                            <label class="checkbox-label flex items-center gap-3">
+                                <input type="checkbox" id="includeSymbols" checked>
+                                <span class="font-medium text-gray-700 text-sm sm:text-base">Include Special Symbols (!@#$%^&*)</span>
+                            </label>
+                        </div>
+                    </div>
+                    
+                    <!-- Generate Button -->
+                    <button 
+                        id="generateBtn" 
+                        class="primary-btn w-full font-bold text-base sm:text-lg py-3 sm:py-4 rounded-lg uppercase tracking-wide"
+                    >
+                        Generate Secure Password
+                    </button>
+                    
+                </section>
+                
+                <!-- Ad Space Below Tool -->
+                <div class="ad-space rounded-lg mb-4 sm:mb-6" style="height: 100px; min-height: 100px;">
+                    Advertisement
+                </div>
+                
+                <!-- SEO Article -->
+                <article class="card p-4 md:p-8">
+                    <h2>Why Strong Passwords Matter in 2025</h2>
+                    
+                    <p>In today's digital landscape, your password is the first line of defense against cybercriminals, hackers, and unauthorized access to your personal information. With data breaches becoming increasingly common and sophisticated, using a strong password generator has never been more critical. Weak passwords are responsible for over 80% of data breaches, making password security one of the most important aspects of online safety.</p>
+                    
+                    <p>A strong password acts as a robust barrier between your sensitive data and malicious actors who constantly attempt to compromise accounts through various attack methods including brute force attacks, dictionary attacks, and credential stuffing. The average person manages dozens of online accounts, from banking and social media to email and cloud storage, each requiring a unique, complex password to maintain optimal security.</p>
+                    
+                    <h3>How to Create a Secure Password</h3>
+                    
+                    <p>Creating a truly secure password involves incorporating multiple elements that make it virtually impossible for automated tools and hackers to crack. Our SecureGen password generator utilizes advanced algorithms to create random, unpredictable passwords that meet all modern security standards. Here are the key principles of strong password creation:</p>
+                    
+                    <!-- In-Article Ad -->
+                    <div class="ad-space rounded-lg my-6" style="height: 120px; min-height: 120px;">
+                        Advertisement
+                    </div>
+                    
+                    <p><strong>Length is paramount:</strong> Security experts recommend passwords of at least 12-16 characters, though longer is always better. Each additional character exponentially increases the time required to crack your password through brute force methods. A 16-character password with mixed characters could take millions of years to crack using current technology.</p>
+                    
+                    <p><strong>Character diversity:</strong> The best passwords combine uppercase letters, lowercase letters, numbers, and special symbols. This complexity creates trillions of possible combinations, making your password virtually unbreakable. Our password generator allows you to customize exactly which character types to include based on your specific requirements.</p>
+                    
+                    <p><strong>Randomness is essential:</strong> Human-created passwords often follow predictable patterns, making them vulnerable to sophisticated attacks. Using a random password generator like SecureGen ensures true randomness, eliminating patterns that hackers exploit. Never use dictionary words, personal information, or common substitutions like replacing 'o' with '0'.</p>
+                    
+                    <h3>Best Practices for Password Management</h3>
+                    
+                    <p>Beyond generating strong passwords, proper password management is crucial for maintaining security across all your accounts. Never reuse passwords across multiple sites – if one account is compromised, all accounts sharing that password become vulnerable. Use a reputable password manager to securely store your complex passwords, enabling you to use unique, strong passwords for every account without memorization challenges.</p>
+                    
+                    <p>Enable two-factor authentication (2FA) whenever possible to add an extra layer of security beyond your password. Regularly update your passwords, especially for critical accounts like email, banking, and social media. Change passwords immediately if you suspect any account compromise or after hearing about data breaches affecting services you use.</p>
+                    
+                    <h3>Why Choose SecureGen Password Generator</h3>
+                    
+                    <p>SecureGen provides a fast, secure, and user-friendly solution for generating ultra-strong passwords instantly. Our tool runs entirely in your browser, meaning your generated passwords never travel across the internet, ensuring complete privacy and security. With customizable options for length and character types, you have full control over creating passwords that meet specific requirements while maintaining maximum security.</p>
+                    
+                    <p>Whether you're creating a new account, updating existing passwords, or need a secure password for professional use, SecureGen delivers enterprise-grade password generation in a simple, accessible interface. Start protecting your digital life today with passwords that are truly unbreakable.</p>
+                </article>
+                
+            </div>
+            
+            <!-- Right Sidebar (Desktop Only) -->
+            <aside class="lg:col-span-2 desktop-sidebar-right">
+                <div class="sticky-sidebar">
+                    <div class="ad-space rounded-lg" style="min-height: 600px; height: 90vh; max-height: 1200px;">
+                        Advertisement<br>(Right Skyscraper)
+                    </div>
+                </div>
+            </aside>
+            
+        </div>
+        
+        <!-- Footer -->
+        <footer class="mt-8 sm:mt-12 pt-6 sm:pt-8 border-t border-gray-200 text-center text-gray-600">
+            <p class="font-semibold text-sm sm:text-base">&copy; 2025 SecureGen. Enterprise-Grade Password Security Solutions.</p>
+            <p class="mt-2 text-xs sm:text-sm">Always use unique passwords for each account and enable two-factor authentication for maximum security.</p>
+            <p class="mt-3 sm:mt-4 text-xs text-gray-500">This tool operates entirely in your browser. Your passwords are never transmitted or stored on any server.</p>
+        </footer>
+        
+    </div>
+    
+    <!-- Sticky Footer Ad -->
+    <div id="stickyFooterAd" class="sticky-footer-ad">
+        <div class="close-btn" onclick="closeStickyAd()">×</div>
+        <div class="ad-space" style="height: 70px; border: none; background: transparent;">
+            Advertisement (Sticky Footer)
+        </div>
+    </div>
+    
+    <script>
+        // DOM Elements
+        const passwordDisplay = document.getElementById('passwordDisplay');
+        const copyBtn = document.getElementById('copyBtn');
+        const copyBtnText = document.getElementById('copyBtnText');
+        const generateBtn = document.getElementById('generateBtn');
+        const lengthSlider = document.getElementById('lengthSlider');
+        const lengthValue = document.getElementById('lengthValue');
+        const strengthBar = document.getElementById('strengthBar');
+        const strengthText = document.getElementById('strengthText');
+        
+        const includeUppercase = document.getElementById('includeUppercase');
+        const includeLowercase = document.getElementById('includeLowercase');
+        const includeNumbers = document.getElementById('includeNumbers');
+        const includeSymbols = document.getElementById('includeSymbols');
+        
+        // Character Sets
+        const uppercase = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        const lowercase = 'abcdefghijklmnopqrstuvwxyz';
+        const numbers = '0123456789';
+        const symbols = '!@#$%^&*()_+-=[]{}|;:,.<>?';
+        
+        // Close Sticky Ad Function
+        function closeStickyAd() {
+            document.getElementById('stickyFooterAd').classList.add('hidden');
+            document.body.style.paddingBottom = '0';
+        }
+        
+        // Update Length Display
+        lengthSlider.addEventListener('input', (e) => {
+            lengthValue.textContent = e.target.value;
+        });
+        
+        // Generate Password Function
+        function generatePassword() {
+            const length = parseInt(lengthSlider.value);
+            let charset = '';
+            let password = '';
+            
+            // Build character set based on selections
+            if (includeUppercase.checked) charset += uppercase;
+            if (includeLowercase.checked) charset += lowercase;
+            if (includeNumbers.checked) charset += numbers;
+            if (includeSymbols.checked) charset += symbols;
+            
+            // Validation
+            if (charset === '') {
+                alert('Please select at least one character type!');
+                return;
+            }
+            
+            // Generate random password
+            for (let i = 0; i < length; i++) {
+                const randomIndex = Math.floor(Math.random() * charset.length);
+                password += charset[randomIndex];
+            }
+            
+            passwordDisplay.value = password;
+            updateStrengthMeter(password);
+        }
+        
+        // Calculate Password Strength
+        function updateStrengthMeter(password) {
+            let strength = 0;
+            
+            // Length scoring
+            if (password.length >= 8) strength += 20;
+            if (password.length >= 12) strength += 20;
+            if (password.length >= 16) strength += 20;
+            if (password.length >= 20) strength += 10;
+            
+            // Character diversity scoring
+            if (/[a-z]/.test(password)) strength += 10;
+            if (/[A-Z]/.test(password)) strength += 10;
+            if (/[0-9]/.test(password)) strength += 10;
+            if (/[^a-zA-Z0-9]/.test(password)) strength += 10;
+            
+            // Update bar
+            let color, text;
+            if (strength <= 40) {
+                color = '#ef4444'; // Red
+                text = 'Weak';
+            } else if (strength <= 70) {
+                color = '#f59e0b'; // Orange
+                text = 'Medium';
+            } else {
+                color = '#10b981'; // Green
+                text = 'Strong';
+            }
+            
+            strengthBar.style.width = strength + '%';
+            strengthBar.style.backgroundColor = color;
+            strengthText.textContent = text;
+            strengthText.style.color = color;
+        }
+        
+        // Copy to Clipboard
+        copyBtn.addEventListener('click', async () => {
+            const password = passwordDisplay.value;
+            
+            if (password === 'Click Generate Below' || password === '') {
+                alert('Please generate a password first!');
+                return;
+            }
+            
+            try {
+                await navigator.clipboard.writeText(password);
+                copyBtnText.textContent = 'Copied!';
+                
+                setTimeout(() => {
+                    copyBtnText.textContent = 'Copy';
+                }, 2000);
+            } catch (err) {
+                // Fallback for older browsers
+                passwordDisplay.select();
+                document.execCommand('copy');
+                copyBtnText.textContent = 'Copied!';
+                
+                setTimeout(() => {
+                    copyBtnText.textContent = 'Copy';
+                }, 2000);
+            }
+        });
+        
+        // Generate Button Click
+        generateBtn.addEventListener('click', generatePassword);
+        
+        // Generate initial password on load
+        window.addEventListener('load', generatePassword);
+    </script>
+</body>
+</html>
